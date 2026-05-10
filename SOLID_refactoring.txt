@@ -1,0 +1,12 @@
+SOLID Refactoring Summary:
+
+Principle: Single Responsibility Principle (SRP) 
+Location: ItemController.cs, GetAll() 
+Why: The controller handled HTTP request/response flow as well as the business logic for calculating item statistics. 
+Fix: Extracted statistics calculation into a new ItemStatisticsCalculator class and interface IItemStatisticsCalculator. Inject it into the controller.
+
+
+Principle: Dependency Inversion Principle (DIP) 
+Location: ItemController.cs 
+Why: Hardware/system-bound logic (Console logging) was tightly coupled within the controller actions. 
+Fix: Created an ILoggerService abstraction and a ConsoleLoggerService implementation, injecting it into the controller so it no longer depends on static Console.
